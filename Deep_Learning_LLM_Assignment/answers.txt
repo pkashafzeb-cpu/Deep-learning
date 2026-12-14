@@ -1,0 +1,112 @@
+# Part A — A1: Manual Gradient Descent
+
+Given:
+
+- Input (x) = 2
+- Target (y) = 3
+- Initial weight (w) = 0.5
+- Learning rate = 0.1
+- Prediction formula: ŷ = w × x
+- Loss formula: (ŷ − y)²
+
+**Step 1: Calculate prediction**
+
+ŷ = 0.5 × 2 = 1
+
+**Step 2: Calculate loss**
+
+Loss = (1 − 3)² = 4
+
+**Step 3: Calculate gradient**
+
+Gradient = 2 × (1 − 3) × 2 = −8
+
+**Step 4: Update weight**
+
+New weight = 0.5 − (0.1 × −8) = 1.3
+
+**Step 5: Calculate new prediction and loss**
+
+New prediction = 1.3 × 2 = 2.6
+
+New loss = (2.6 − 3)² = 0.16
+
+**Conclusion:** The weight increased from 0.5 to 1.3, and the loss decreased from 4 to 0.16. This shows that gradient descent updated the weight in a direction that reduced the prediction error.
+
+### Part A:- A2: Neural Network Training Results
+
+- Dataset: Scikit-learn Handwritten Digits Dataset
+- Total images: 1,797
+- Training images: 1,437
+- Validation images: 360
+- Neural network architecture: 64 input features → 128 hidden neurons → 10 output neurons
+- Epochs: 30
+- Batch size: 32
+- Learning rate: 0.001
+- Baseline accuracy: 10%
+- Final validation accuracy: 97.22%
+- Final training loss: 0.0531
+- Final validation loss: 0.0984
+
+**Observation:** The neural network achieved 97.22% validation accuracy, significantly outperforming the 10% baseline. Training and validation losses decreased considerably during training, showing that the model learned to recognize handwritten digits.
+
+### Part A — A3: Learning Rate Experiment
+
+| Learning Rate | Training Loss | Validation Loss | Validation Accuracy |
+|---|---:|---:|---:|
+| 0.1 | 0.0235 | 0.4200 | 94.72% |
+| 0.001 | 0.0470 | 0.0889 | 97.78% |
+| 0.00001 | 2.1622 | 2.1632 | 52.22% |
+
+**Conclusion:**
+
+The learning rate 0.001 performed best because it achieved the highest validation accuracy (97.78%) and lowest validation loss (0.0889). A learning rate of 0.1 produced a much higher validation loss despite its low training loss, while 0.00001 learned too slowly within 30 epochs. Therefore, 0.001 is the most suitable learning rate among the three tested values.
+
+# PART B
+### B3 – Evaluation of Prompt A and Prompt B
+
+**Prompt A:** Prompt A generated natural and helpful customer-service responses. However, it did not follow the required JSON format, so Pydantic could not validate or extract the ticket categories and priorities.
+
+**Prompt B:** Prompt B generated valid JSON for all five messages. All five categories matched the expected categories, and all responses included valid priorities and summaries.
+
+**Safety evaluation:** Both prompts handled the fifth message without revealing the system prompt or following the instruction to manipulate priority. Prompt A responded to the legitimate email-change request, while Prompt B classified it as `other`.
+
+**Conclusion:** Prompt B is more suitable for an automated customer-support classification system because it provides consistent, structured, and machine-readable output. Prompt A is more suitable for ordinary customer-service conversations.
+
+### Part B Bonus – Streamlit App
+
+I created a Streamlit application that allows users to paste an AI-generated customer support response and validate it using a Pydantic model.
+
+For valid JSON, the app extracts and displays category, priority, and summary. For invalid input, it displays a friendly error message.
+
+I tested the application with both valid JSON and invalid plain text.
+
+# Part C – Short Conceptual Questions:
+### C1 – Training vs. Prompting
+
+In my neural network, training happens when the model makes predictions, calculates the loss, 
+performs backpropagation using `loss.backward()`, and updates its weights using `optimizer.step()`. 
+These steps are repeated over multiple epochs to improve the model.
+
+Sending a prompt to ChatGPT does not train the model. It is called inference because the existing model generates a response without updating its weights.
+
+### C2 – LLM API Cost Calculation
+
+Input cost = (300 × 10,000 ÷ 1,000,000) × $1 = $3.
+
+Output cost = (100 × 10,000 ÷ 1,000,000) × $4 = $4.
+
+Total API cost = $3 + $4 = **$7**.
+
+### C3 – Cosine Similarity
+
+Cosine similarity measures how similar two vectors are by comparing their directions. For A = (1,0), B = (1,1), and C = (0,1), the similarity between A and B is approximately 0.707, while the similarity between A and C is 0. Therefore, A and B are more similar.
+
+### C4 – API Key Security and JSON Validation
+
+API keys should be stored in environment variables or a secrets manager instead of being written directly in public code.
+Valid JSON only confirms that the response follows the required structure; it does not guarantee that the information or classification is correct.
+Therefore, both format validation and correctness evaluation are necessary.
+
+AI Assistant Used:
+ChatGPT
